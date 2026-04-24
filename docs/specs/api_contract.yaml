@@ -1,0 +1,267 @@
+# API_CONTRACT.md
+
+---
+
+## Fichas (PAC Ficha)
+
+### POST /fichas
+
+| Field      | Type   | Required |
+|------------|--------|----------|
+| userId     | string | Yes      |
+| title      | string | Yes      |
+| status     | string | Yes      |
+
+**Request Body Schema:**
+```json
+{
+  "userId": "string",
+  "title": "string",
+  "status": "string"
+}
+```
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "userId": "string",
+  "title": "string",
+  "createdAt": "2024-06-01T12:00:00Z",
+  "updatedAt": "2024-06-01T12:00:00Z",
+  "status": "string"
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /fichas/{id}
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "userId": "string",
+  "title": "string",
+  "createdAt": "2024-06-01T12:00:00Z",
+  "updatedAt": "2024-06-01T12:00:00Z",
+  "status": "string"
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /fichas?userId={userId}
+
+**Response Schema:**
+```json
+[
+  {
+    "id": "string",
+    "userId": "string",
+    "title": "string",
+    "createdAt": "2024-06-01T12:00:00Z",
+    "updatedAt": "2024-06-01T12:00:00Z",
+    "status": "string"
+  }
+]
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### POST /fichas/{id}/items
+
+| Field         | Type    | Required |
+|---------------|---------|----------|
+| description   | string  | Yes      |
+| itemId        | string  | Yes      |
+| quantity      | number  | Yes      |
+| estimatedCost | number  | Yes      |
+
+**Request Body Schema:**
+```json
+{
+  "description": "string",
+  "itemId": "string",
+  "quantity": 1,
+  "estimatedCost": 1000.0
+}
+```
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "pacFichaId": "string",
+  "description": "string",
+  "itemId": "string",
+  "quantity": 1,
+  "estimatedCost": 1000.0
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /fichas/{id}/items
+
+**Response Schema:**
+```json
+[
+  {
+    "id": "string",
+    "pacFichaId": "string",
+    "description": "string",
+    "itemId": "string",
+    "quantity": 1,
+    "estimatedCost": 1000.0
+  }
+]
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+## Documentos
+
+### POST /documentos
+
+| Field    | Type   | Required |
+|----------|--------|----------|
+| fichaId  | string | Yes      |
+| type     | string | Yes      |
+| url      | string | Yes      |
+
+**Request Body Schema:**
+```json
+{
+  "fichaId": "string",
+  "type": "string",
+  "url": "string"
+}
+```
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "fichaId": "string",
+  "type": "string",
+  "url": "string",
+  "uploadedAt": "2024-06-01T12:00:00Z"
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /fichas/{id}/documentos
+
+**Response Schema:**
+```json
+[
+  {
+    "id": "string",
+    "fichaId": "string",
+    "type": "string",
+    "url": "string",
+    "uploadedAt": "2024-06-01T12:00:00Z"
+  }
+]
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+## Items de Compra
+
+### GET /items
+
+**Response Schema:**
+```json
+[
+  {
+    "id": "string",
+    "code": "string",
+    "name": "string",
+    "category": "string"
+  }
+]
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /items/{id}
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "code": "string",
+  "name": "string",
+  "category": "string"
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+## Usuarios
+
+### GET /users/{id}
+
+**Response Schema:**
+```json
+{
+  "id": "string",
+  "name": "string",
+  "email": "string",
+  "role": "string"
+}
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
+
+### GET /users?role={role}
+
+**Response Schema:**
+```json
+[
+  {
+    "id": "string",
+    "name": "string",
+    "email": "string",
+    "role": "string"
+  }
+]
+```
+
+- HTTP Status: 200
+- Auth required: Yes
+
+---
